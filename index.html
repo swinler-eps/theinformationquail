@@ -123,6 +123,20 @@ a.vid:focus-visible{outline:4px solid var(--spark);outline-offset:3px}
 .box{background:#fff;border-radius:28px;padding:28px;box-shadow:0 10px 0 var(--gold);align-self:start}
 .box h3{color:var(--navy)}
 .box img{width:170px;margin:0 auto 12px}
+.qform{display:grid;gap:8px;margin:14px 0}
+.qform label{font:600 15px Nunito,Arial,sans-serif;color:var(--navy)}
+.qform label small{font-weight:400;color:#8a6a4a}
+.qform input:not([type=checkbox]),.qform textarea,.qform select{width:100%;box-sizing:border-box;border:2px solid #E9D9B8;border-radius:14px;padding:11px 13px;font:16px Nunito,Arial,sans-serif;background:#FFFCF4;color:var(--ink)}
+.qform textarea{resize:vertical}
+.qform .row2{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px}
+.qform .row2>div{display:grid;gap:6px}
+.qform .tick{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.4}
+.qform .tick input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--navy)}
+.qform .btn{justify-self:start;margin-top:6px;border:0;cursor:pointer}
+.qform .btn[disabled]{opacity:.6;cursor:wait}
+.qform .hp{position:absolute;left:-9999px}
+.qmsg{margin:0;font-weight:600;min-height:1.2em}
+.qmsg.ok{color:#2F7D32}.qmsg.err{color:#B8432F}
 label{display:block;font-weight:700;margin:14px 0 6px}
 label small{font-weight:600;color:#8a6a4a}
 input[type=text],input[type=email],textarea{width:100%;font:16px Nunito,Arial,sans-serif;padding:13px 14px;border:2px solid #E8D5AE;border-radius:14px;background:var(--paper);color:var(--ink)}
@@ -274,8 +288,26 @@ footer .credit{color:var(--spark);font:600 19px Fredoka,Arial,sans-serif}
   <div class="box">
    <img src="img/quailbert-waving.webp" width="480" height="425" alt="Quailbert waving">
    <h3>Send Quailbert a question</h3>
-   <p>Quailbert's question box opens soon. When it does, parents and carers will be able to send in their child's questions right here, and sign up for news too.</p>
-   <p class="fine" style="margin:0">We'll never ask children for their surname, school or photo.</p>
+   <p>Grown-ups only, please. Send in your child's question and Quailbert might answer it in a video.</p>
+   <form id="qform" class="qform" novalidate>
+    <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
+    <input type="hidden" name="subject" value="New question for Quailbert">
+    <input type="hidden" name="from_name" value="The Information Quail website">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label for="f-q">Your child's question</label>
+    <textarea id="f-q" name="question" rows="3" maxlength="500" required placeholder="Why do cats purr?"></textarea>
+    <div class="row2">
+     <div><label for="f-n">Child's first name <small>(optional)</small></label><input id="f-n" name="child_first_name" maxlength="30" autocomplete="off"></div>
+     <div><label for="f-a">Age <small>(optional)</small></label><select id="f-a" name="child_age"><option value="">-</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+    </div>
+    <label for="f-e">Your email <small>(a parent or carer's)</small></label>
+    <input id="f-e" name="email" type="email" maxlength="120" required autocomplete="email">
+    <label class="tick"><input type="checkbox" name="consent" value="yes" required> I'm this child's parent or carer. Quailbert may read out their question, first name and age in a video.</label>
+    <label class="tick"><input type="checkbox" name="news" value="yes"> Send me occasional news from The Information Quail (optional)</label>
+    <button class="btn" type="submit">Send to Quailbert</button>
+    <p id="qmsg" class="qmsg" role="status" aria-live="polite"></p>
+   </form>
+   <p class="fine" style="margin:0">We'll never ask for a surname, school or photo. Please don't include them. <a href="privacy.html">How we use your details</a></p>
   </div>
  </div>
 </section>
@@ -323,6 +355,7 @@ const show=()=>{const x=facts[n];$("topic").textContent=x.t;$("fact").textConten
 $("next").addEventListener("click",()=>{n=(n+1)%facts.length;show()});
 const start=new Date();n=(start.getFullYear()*372+start.getMonth()*31+start.getDate())%facts.length;show();
 (function(){const vs=[...document.querySelectorAll("video.loopvid")].filter(v=>v.play);if(!vs.length)return;const m=matchMedia("(prefers-reduced-motion: reduce)");const seen=new Map();const go=v=>{if(m.matches||!seen.get(v)){v.pause();return}v.muted=true;v.preload="auto";const p=v.play();if(p&&p.catch)p.catch(()=>{})};const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{seen.set(e.target,e.isIntersecting);go(e.target)}),{rootMargin:"200px"}):null;vs.forEach(v=>{if(io)io.observe(v);else{seen.set(v,true);go(v)}});m.addEventListener&&m.addEventListener("change",()=>vs.forEach(go))})();
+(function(){const f=document.getElementById("qform");if(!f)return;const m=document.getElementById("qmsg");f.addEventListener("submit",async e=>{e.preventDefault();m.className="qmsg";const q=f.question.value.trim(),em=f.email.value.trim();if(!q){m.className="qmsg err";m.textContent="Please type the question first.";f.question.focus();return}if(!f.email.checkValidity()||!em){m.className="qmsg err";m.textContent="Please add a parent or carer's email address.";f.email.focus();return}if(!f.consent.checked){m.className="qmsg err";m.textContent="Please tick the box to confirm you're the parent or carer.";return}const b=f.querySelector("button");b.disabled=true;m.textContent="Sending...";try{const d=Object.fromEntries(new FormData(f));d.consent=f.consent.checked?"yes":"no";d.news=f.news.checked?"yes":"no";d.botcheck=f.botcheck.checked;const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));if(r.ok&&j.success){f.reset();m.className="qmsg ok";m.textContent="Thank you! Quailbert has your question."}else throw 0}catch(_){m.className="qmsg err";m.textContent="Sorry, that didn't send. Please try again in a minute."}b.disabled=false})})();
 $("qs").innerHTML=qs.map(x=>`<details><summary><b>?</b><span>${x.q}</span></summary><p>${x.a}</p><div class="fu"><img src="img/quibbs-but-why.webp" width="240" height="204" alt="Quibbs"><p>Quibbs: ${x.fq}</p></div><p><b>Quailbert:</b> ${x.fa}</p></details>`).join("");
 $("vids").innerHTML=vids.map(x=>x.href?`<a class="vid" href="${x.href}" target="_blank" rel="noopener"><div class="thumb"><img src="img/${x.img}.webp" width="800" height="450" alt="" loading="lazy"><span class="play"></span></div><h3>${x.t}</h3><p>${x.d}</p></a>`:`<div class="vid"><div class="thumb"><img class="soonimg" src="img/${x.img}.webp" width="800" height="450" alt="" loading="lazy"><span>Coming soon</span></div><h3>${x.t}</h3><p>${x.d}</p></div>`).join("");
 }
