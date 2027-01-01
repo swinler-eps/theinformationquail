@@ -72,7 +72,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .meet{background:var(--cream);padding:64px 0}
 .meet .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
 .meet h2{color:var(--navy)}
-.meet .scene{box-shadow:0 14px 30px rgba(107,67,32,.25);transform:rotate(-1.2deg)}
+.meet .scene{box-shadow:0 14px 30px rgba(107,67,32,.25);transform:rotate(-1.2deg);display:block;height:auto;aspect-ratio:960/652;object-fit:cover;background:#B9DAF4}
 .meet h2 span{color:#2F7FBF}
 .meet .quote{display:inline-block;background:#fff;border-radius:999px;padding:8px 20px;font:600 20px Fredoka,Arial,sans-serif;color:#2F7FBF;margin-top:4px}
 
@@ -192,7 +192,7 @@ footer .credit{color:var(--spark);font:600 19px Fredoka,Arial,sans-serif}
    <span class="star" style="left:4%;top:8%">&#10022;</span>
    <span class="star" style="right:6%;bottom:14%;animation-delay:.8s">&#10022;</span>
    <span class="star" style="left:46%;top:2%;font-size:18px;animation-delay:1.4s">&#10022;</span>
-   <video id="herovid" class="scene" muted loop playsinline preload="none" poster="img/hero-scene.webp" width="1400" height="910" aria-label="Quailbert, a round golden baby quail with big blue glasses, waving in a sunny meadow beside an IQ speech bubble"><source src="img/hero-loop.webm" type="video/webm"><source src="img/hero-loop.mp4" type="video/mp4"><img class="scene" src="img/hero-scene.webp" width="1400" height="910" alt="Quailbert, a round golden baby quail with big blue glasses, waving in a sunny meadow beside an IQ speech bubble"></video>
+   <video id="herovid" class="scene loopvid" muted loop playsinline preload="none" poster="img/hero-scene.webp" width="1400" height="910" aria-label="Quailbert, a round golden baby quail with big blue glasses, waving in a sunny meadow beside an IQ speech bubble"><source src="img/hero-loop.webm" type="video/webm"><source src="img/hero-loop.mp4" type="video/mp4"><img class="scene" src="img/hero-scene.webp" width="1400" height="910" alt="Quailbert, a round golden baby quail with big blue glasses, waving in a sunny meadow beside an IQ speech bubble"></video>
   </div>
  </div>
 </section>
@@ -223,7 +223,7 @@ footer .credit{color:var(--spark);font:600 19px Fredoka,Arial,sans-serif}
 
 <section class="meet" id="friends">
  <div class="wrap">
-  <img class="scene" src="img/friends-scene.webp" width="1400" height="950" alt="Quailbert standing in a meadow next to Quibbs, a small sky-blue quokka with big ears, who is asking a question">
+  <video id="friendsvid" class="scene loopvid" muted loop playsinline preload="none" poster="img/friends-poster.webp" width="960" height="652" aria-label="Quailbert and Quibbs, a small sky-blue quokka with big ears, giving each other a high five in a sunny meadow"><source src="img/friends-loop.webm" type="video/webm"><source src="img/friends-loop.mp4" type="video/mp4"><img class="scene" src="img/friends-poster.webp" width="960" height="652" alt="Quailbert and Quibbs, a small sky-blue quokka with big ears, giving each other a high five in a sunny meadow"></video>
   <div>
    <h2>Meet Quailbert's best friend, <span>Quibbs</span></h2>
    <p>Quibbs is the Inquisitive Quokka: small, sky blue, always smiling and very easily amazed. Whenever Quailbert answers a question, Quibbs is right there with the next one.</p>
@@ -322,7 +322,7 @@ $("dots").innerHTML=facts.map(()=>"<i></i>").join("");
 const show=()=>{const x=facts[n];$("topic").textContent=x.t;$("fact").textContent=x.f;$("quip").textContent=x.q;$("face").src="img/"+x.i+".webp";[...$("dots").children].forEach((d,i)=>d.classList.toggle("on",i===n))};
 $("next").addEventListener("click",()=>{n=(n+1)%facts.length;show()});
 const start=new Date();n=(start.getFullYear()*372+start.getMonth()*31+start.getDate())%facts.length;show();
-(function(){const v=document.getElementById("herovid");if(!v||!v.play)return;const m=matchMedia("(prefers-reduced-motion: reduce)");const go=()=>{if(m.matches){v.pause();return}v.muted=true;v.preload="auto";const p=v.play();if(p&&p.catch)p.catch(()=>{})};go();m.addEventListener&&m.addEventListener("change",go)})();
+(function(){const vs=[...document.querySelectorAll("video.loopvid")].filter(v=>v.play);if(!vs.length)return;const m=matchMedia("(prefers-reduced-motion: reduce)");const seen=new Map();const go=v=>{if(m.matches||!seen.get(v)){v.pause();return}v.muted=true;v.preload="auto";const p=v.play();if(p&&p.catch)p.catch(()=>{})};const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{seen.set(e.target,e.isIntersecting);go(e.target)}),{rootMargin:"200px"}):null;vs.forEach(v=>{if(io)io.observe(v);else{seen.set(v,true);go(v)}});m.addEventListener&&m.addEventListener("change",()=>vs.forEach(go))})();
 $("qs").innerHTML=qs.map(x=>`<details><summary><b>?</b><span>${x.q}</span></summary><p>${x.a}</p><div class="fu"><img src="img/quibbs-but-why.webp" width="240" height="204" alt="Quibbs"><p>Quibbs: ${x.fq}</p></div><p><b>Quailbert:</b> ${x.fa}</p></details>`).join("");
 $("vids").innerHTML=vids.map(x=>x.href?`<a class="vid" href="${x.href}" target="_blank" rel="noopener"><div class="thumb"><img src="img/${x.img}.webp" width="800" height="450" alt="" loading="lazy"><span class="play"></span></div><h3>${x.t}</h3><p>${x.d}</p></a>`:`<div class="vid"><div class="thumb"><img class="soonimg" src="img/${x.img}.webp" width="800" height="450" alt="" loading="lazy"><span>Coming soon</span></div><h3>${x.t}</h3><p>${x.d}</p></div>`).join("");
 }
