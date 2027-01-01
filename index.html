@@ -48,7 +48,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .hero h1 span{color:var(--spark)}
 .hero-art{position:relative}
 .scene{width:100%;border-radius:28px;border:6px solid #FFF4D6;box-shadow:0 18px 40px rgba(8,14,35,.45)}
-.hero-art .scene{transform:rotate(1.5deg)}
+.hero-art .scene{transform:rotate(1.5deg);display:block;height:auto;aspect-ratio:1400/910;object-fit:cover;background:#B9DAF4}
 .star{position:absolute;color:var(--spark);font-size:28px;animation:twinkle 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-10px)}}
 @keyframes twinkle{50%{opacity:.25;transform:scale(.7)}}
@@ -80,7 +80,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .ask{background:var(--paper);padding:72px 0}
 .ask-head{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;align-items:center;margin-bottom:28px}
 .ask-head img{width:200px}
-.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 details{background:#fff;border-radius:22px;border:3px solid var(--cream)}
 details[open]{border-color:var(--gold)}
 summary{list-style:none;cursor:pointer;padding:18px 22px;font:600 21px Fredoka,Arial,sans-serif;color:var(--navy);display:flex;gap:14px;align-items:center;min-height:64px}
@@ -192,7 +192,7 @@ footer .credit{color:var(--spark);font:600 19px Fredoka,Arial,sans-serif}
    <span class="star" style="left:4%;top:8%">&#10022;</span>
    <span class="star" style="right:6%;bottom:14%;animation-delay:.8s">&#10022;</span>
    <span class="star" style="left:46%;top:2%;font-size:18px;animation-delay:1.4s">&#10022;</span>
-   <img class="scene" src="img/hero-scene.webp" width="1400" height="910" alt="Quailbert, a round golden baby quail with big blue glasses, waving in a sunny meadow beside an IQ speech bubble">
+   <video id="herovid" class="scene" muted loop playsinline preload="none" poster="img/hero-scene.webp" width="1400" height="910" aria-label="Quailbert, a round golden baby quail with big blue glasses, waving in a sunny meadow beside an IQ speech bubble"><source src="img/hero-loop.webm" type="video/webm"><source src="img/hero-loop.mp4" type="video/mp4"><img class="scene" src="img/hero-scene.webp" width="1400" height="910" alt="Quailbert, a round golden baby quail with big blue glasses, waving in a sunny meadow beside an IQ speech bubble"></video>
   </div>
  </div>
 </section>
@@ -322,6 +322,7 @@ $("dots").innerHTML=facts.map(()=>"<i></i>").join("");
 const show=()=>{const x=facts[n];$("topic").textContent=x.t;$("fact").textContent=x.f;$("quip").textContent=x.q;$("face").src="img/"+x.i+".webp";[...$("dots").children].forEach((d,i)=>d.classList.toggle("on",i===n))};
 $("next").addEventListener("click",()=>{n=(n+1)%facts.length;show()});
 const start=new Date();n=(start.getFullYear()*372+start.getMonth()*31+start.getDate())%facts.length;show();
+(function(){const v=document.getElementById("herovid");if(!v||!v.play)return;const m=matchMedia("(prefers-reduced-motion: reduce)");const go=()=>{if(m.matches){v.pause();return}v.muted=true;v.preload="auto";const p=v.play();if(p&&p.catch)p.catch(()=>{})};go();m.addEventListener&&m.addEventListener("change",go)})();
 $("qs").innerHTML=qs.map(x=>`<details><summary><b>?</b><span>${x.q}</span></summary><p>${x.a}</p><div class="fu"><img src="img/quibbs-but-why.webp" width="240" height="204" alt="Quibbs"><p>Quibbs: ${x.fq}</p></div><p><b>Quailbert:</b> ${x.fa}</p></details>`).join("");
 $("vids").innerHTML=vids.map(x=>x.href?`<a class="vid" href="${x.href}" target="_blank" rel="noopener"><div class="thumb"><img src="img/${x.img}.webp" width="800" height="450" alt="" loading="lazy"><span class="play"></span></div><h3>${x.t}</h3><p>${x.d}</p></a>`:`<div class="vid"><div class="thumb"><img class="soonimg" src="img/${x.img}.webp" width="800" height="450" alt="" loading="lazy"><span>Coming soon</span></div><h3>${x.t}</h3><p>${x.d}</p></div>`).join("");
 }
