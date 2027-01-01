@@ -47,7 +47,8 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .hero h1 span{color:var(--spark)}
 .hero-art{position:relative}
-.hero-art img{width:100%;animation:bob 3.2s ease-in-out infinite}
+.scene{width:100%;border-radius:28px;border:6px solid #FFF4D6;box-shadow:0 18px 40px rgba(8,14,35,.45)}
+.hero-art .scene{transform:rotate(1.5deg)}
 .star{position:absolute;color:var(--spark);font-size:28px;animation:twinkle 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-10px)}}
 @keyframes twinkle{50%{opacity:.25;transform:scale(.7)}}
@@ -71,6 +72,7 @@ nav a:hover{background:rgba(255,255,255,.12)}
 .meet{background:var(--cream);padding:64px 0}
 .meet .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
 .meet h2{color:var(--navy)}
+.meet .scene{box-shadow:0 14px 30px rgba(107,67,32,.25);transform:rotate(-1.2deg)}
 .meet h2 span{color:#2F7FBF}
 .meet .quote{display:inline-block;background:#fff;border-radius:999px;padding:8px 20px;font:600 20px Fredoka,Arial,sans-serif;color:#2F7FBF;margin-top:4px}
 
@@ -97,11 +99,18 @@ details p{padding:0 22px 14px 74px;margin:0}
 .videos .top p{color:#DDE5F7;max-width:36em;margin:0}
 .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .vid{background:var(--navy);border-radius:24px;overflow:hidden}
-.thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative}
-.thumb img{height:88%;width:auto}
+.vid{display:block;color:#fff;text-decoration:none;transition:transform .15s}
+a.vid:hover{transform:translateY(-3px)}
+a.vid:focus-visible{outline:4px solid var(--spark);outline-offset:3px}
+.thumb{aspect-ratio:16/9;position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;right:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:rgba(23,36,71,.85);display:grid;place-items:center}
+.play::after{content:"";margin-left:5px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.soonimg{filter:saturate(.75) brightness(.8)}
 .thumb span{position:absolute;top:12px;left:12px;background:var(--spark);color:var(--navy);font:600 14px Fredoka,Arial,sans-serif;padding:3px 12px;border-radius:999px}
-.vid h3{padding:16px 20px 20px;margin:0;font-size:21px}
-.handle{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:999px;padding:10px 20px;font:600 18px Fredoka,Arial,sans-serif}
+.vid h3{padding:16px 20px 4px;margin:0;font-size:21px}
+.vid p{padding:0 20px 18px;margin:0;color:#C9D3EC;font-size:15px}
+.handle{text-decoration:none;display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:999px;padding:10px 20px;font:600 18px Fredoka,Arial,sans-serif}
 .handle i{width:30px;height:21px;background:#E8423B;border-radius:6px;position:relative}
 .handle i::after{content:"";position:absolute;left:12px;top:6px;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
 
@@ -113,7 +122,7 @@ details p{padding:0 22px 14px 74px;margin:0}
 .points li::before{content:"";flex:none;width:28px;height:28px;margin-top:2px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='%23F7C948' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
 .box{background:#fff;border-radius:28px;padding:28px;box-shadow:0 10px 0 var(--gold);align-self:start}
 .box h3{color:var(--navy)}
-.box img{width:150px;margin:0 auto 12px}
+.box img{width:170px;margin:0 auto 12px}
 label{display:block;font-weight:700;margin:14px 0 6px}
 label small{font-weight:600;color:#8a6a4a}
 input[type=text],input[type=email],textarea{width:100%;font:16px Nunito,Arial,sans-serif;padding:13px 14px;border:2px solid #E8D5AE;border-radius:14px;background:var(--paper);color:var(--ink)}
@@ -183,7 +192,7 @@ footer .credit{color:var(--spark);font:600 19px Fredoka,Arial,sans-serif}
    <span class="star" style="left:4%;top:8%">&#10022;</span>
    <span class="star" style="right:6%;bottom:14%;animation-delay:.8s">&#10022;</span>
    <span class="star" style="left:46%;top:2%;font-size:18px;animation-delay:1.4s">&#10022;</span>
-   <img src="img/hero.svg" alt="Quailbert, a round golden baby quail with big blue glasses, saying IQ in a speech bubble">
+   <img class="scene" src="img/hero-scene.webp" width="1400" height="910" alt="Quailbert, a round golden baby quail with big blue glasses, waving in a sunny meadow beside an IQ speech bubble">
   </div>
  </div>
 </section>
@@ -193,11 +202,11 @@ footer .credit{color:var(--spark);font:600 19px Fredoka,Arial,sans-serif}
   <div class="side">
    <h2>Did you know?</h2>
    <p>Every day Quailbert digs up one fact that's too good to keep to himself. Read it, then go and amaze someone at teatime.</p>
-   <img src="img/pose-3-fact-card.svg" alt="Quailbert holding a Did you know card">
+   <img src="img/quailbert-fact-card.webp" width="720" height="404" alt="Quailbert holding a Did you know card">
   </div>
   <div class="card" aria-live="polite">
    <div class="fact-top">
-    <img id="face" src="img/expression-4-aha.svg" alt="">
+    <img id="face" src="img/quailbert-aha.webp" width="480" height="436" alt="">
     <div>
      <span class="tag" id="topic">Animals</span>
      <p id="fact">An octopus has three hearts.</p>
@@ -214,7 +223,7 @@ footer .credit{color:var(--spark);font:600 19px Fredoka,Arial,sans-serif}
 
 <section class="meet" id="friends">
  <div class="wrap">
-  <img src="img/quibbs-with-quailbert.svg" alt="Quailbert standing next to Quibbs, a small sky-blue quokka with big ears, who is asking a question">
+  <img class="scene" src="img/friends-scene.webp" width="1400" height="950" alt="Quailbert standing in a meadow next to Quibbs, a small sky-blue quokka with big ears, who is asking a question">
   <div>
    <h2>Meet Quailbert's best friend, <span>Quibbs</span></h2>
    <p>Quibbs is the Inquisitive Quokka: small, sky blue, always smiling and very easily amazed. Whenever Quailbert answers a question, Quibbs is right there with the next one.</p>
@@ -231,7 +240,7 @@ footer .credit{color:var(--spark);font:600 19px Fredoka,Arial,sans-serif}
     <h2>Ask Quailbert</h2>
     <p>Here are some of the questions children ask Quailbert most, with his answers. Quibbs usually has a follow-up. No question is too small or too silly.</p>
    </div>
-   <img src="img/expression-6-thinking.svg" alt="Quailbert thinking hard">
+   <img src="img/quailbert-thinking.webp" width="480" height="436" alt="Quailbert thinking hard">
   </div>
   <div class="qs" id="qs"></div>
   <p style="margin-top:22px"><a class="btn b-gold" href="#parents">Grown-ups: send us a question</a></p>
@@ -243,9 +252,9 @@ footer .credit{color:var(--spark);font:600 19px Fredoka,Arial,sans-serif}
   <div class="top">
    <div>
     <h2>Quailbert's videos</h2>
-    <p>Short, funny videos where Quailbert answers real questions from children. The first ones are being made now.</p>
+    <p>Short, funny videos where Quailbert and Quibbs answer real questions from children. New episodes are on the way.</p>
    </div>
-   <span class="handle"><i></i>@theinformationquail &middot; coming soon</span>
+   <a class="handle" href="https://www.youtube.com/@TheInformationQuail" target="_blank" rel="noopener"><i></i>@TheInformationQuail on YouTube</a>
   </div>
   <div class="vids" id="vids"></div>
  </div>
@@ -263,7 +272,7 @@ footer .credit{color:var(--spark);font:600 19px Fredoka,Arial,sans-serif}
    </ul>
   </div>
   <div class="box">
-   <img src="img/pose-4-reading.svg" alt="Quailbert reading a book">
+   <img src="img/quailbert-waving.webp" width="480" height="425" alt="Quailbert waving">
    <h3>Send Quailbert a question</h3>
    <p>Quailbert's question box opens soon. When it does, parents and carers will be able to send in their child's questions right here, and sign up for news too.</p>
    <p class="fine" style="margin:0">We'll never ask children for their surname, school or photo.</p>
@@ -286,15 +295,15 @@ footer .credit{color:var(--spark);font:600 19px Fredoka,Arial,sans-serif}
 <script>
 {
 const facts=[
- {t:"Animals",f:"An octopus has three hearts.",q:"Two pump blood to its gills and one pumps it round the rest of its body. Three hearts, and I still can't do a cartwheel.",i:"expression-4-aha"},
- {t:"Space",f:"A day on Venus is longer than its whole year.",q:"Venus spins so slowly that it goes all the way round the Sun before it's finished turning once. Imagine waiting that long for bedtime!",i:"expression-3-laughing"},
- {t:"Quails!",f:"A group of quails is called a covey.",q:"So if you ever see lots of my cousins together, you can say \"Look, a covey!\" and everyone will think you're brilliant.",i:"expression-1-happy"},
- {t:"Animals",f:"Wombats do cube-shaped poo.",q:"Yes, really. Little squares! They stack them on rocks and logs so other wombats know whose patch it is.",i:"expression-3-laughing"},
- {t:"Your body",f:"Babies are born with about 300 bones, but grown-ups have 206.",q:"The bones haven't gone missing. Some of them join together as you grow, like puzzle pieces clicking into place.",i:"expression-2-curious"},
- {t:"Oops!",f:"Goldfish only remember things for three seconds.",q:"Wait... oops! I got that one wrong. It isn't true at all: scientists have taught goldfish tricks they still remember months later. Sorry, goldfish.",i:"expression-5-oops"},
- {t:"Food",f:"A banana is a berry, but a strawberry isn't.",q:"To a plant scientist, a berry grows from one flower and keeps its seeds inside. Strawberries wear their seeds on the outside, the show-offs.",i:"expression-4-aha"},
- {t:"Weather",f:"A bolt of lightning is about five times hotter than the surface of the Sun.",q:"It only lasts a split second, though. That's why thunder sounds like a giant clap: the air around it heats up super fast.",i:"expression-2-curious"},
- {t:"Quails!",f:"Baby quails can run about just a few hours after they hatch.",q:"We're up and exploring almost straight away. I was looking for my first fact before I'd even dried off.",i:"expression-1-happy"}
+ {t:"Animals",f:"An octopus has three hearts.",q:"Two pump blood to its gills and one pumps it round the rest of its body. Three hearts, and I still can't do a cartwheel.",i:"quailbert-aha"},
+ {t:"Space",f:"A day on Venus is longer than its whole year.",q:"Venus spins so slowly that it goes all the way round the Sun before it's finished turning once. Imagine waiting that long for bedtime!",i:"quailbert-laughing"},
+ {t:"Quails!",f:"A group of quails is called a covey.",q:"So if you ever see lots of my cousins together, you can say \"Look, a covey!\" and everyone will think you're brilliant.",i:"quailbert-happy"},
+ {t:"Animals",f:"Wombats do cube-shaped poo.",q:"Yes, really. Little squares! They stack them on rocks and logs so other wombats know whose patch it is.",i:"quailbert-laughing"},
+ {t:"Your body",f:"Babies are born with about 300 bones, but grown-ups have 206.",q:"The bones haven't gone missing. Some of them join together as you grow, like puzzle pieces clicking into place.",i:"quailbert-curious"},
+ {t:"Oops!",f:"Goldfish only remember things for three seconds.",q:"Wait... oops! I got that one wrong. It isn't true at all: scientists have taught goldfish tricks they still remember months later. Sorry, goldfish.",i:"quailbert-oops"},
+ {t:"Food",f:"A banana is a berry, but a strawberry isn't.",q:"To a plant scientist, a berry grows from one flower and keeps its seeds inside. Strawberries wear their seeds on the outside, the show-offs.",i:"quailbert-aha"},
+ {t:"Weather",f:"A bolt of lightning is about five times hotter than the surface of the Sun.",q:"It only lasts a split second, though. That's why thunder sounds like a giant clap: the air around it heats up super fast.",i:"quailbert-curious"},
+ {t:"Quails!",f:"Baby quails can run about just a few hours after they hatch.",q:"We're up and exploring almost straight away. I was looking for my first fact before I'd even dried off.",i:"quailbert-happy"}
 ];
 const qs=[
  {q:"Why is the sky blue?",a:"Sunlight is all the colours mixed together. When it hits the air, the blue light gets bounced about the sky much more than the red or yellow, so wherever you look up, blue is what reaches your eyes.",fq:"But why is the sky orange at sunset?",fa:"When the Sun is low, its light travels through lots more air to reach you. Most of the blue gets bounced away on the journey, so the oranges and reds are what's left."},
@@ -303,18 +312,18 @@ const qs=[
  {q:"Why do cats purr?",a:"Cats often purr when they're happy and cosy, but sometimes they purr when they're poorly or nervous too, a bit like humming to make yourself feel better. Scientists are still finding out exactly why.",fq:"Do lions purr?",fa:"Lions and tigers can't really purr. They roar instead! But cheetahs can purr, just like a giant house cat."}
 ];
 const vids=[
- {t:"Why does Quailbert have a curly topknot?",i:"pose-1-waving",c:"#D3E4FA"},
- {t:"How big is the Sun, really?",i:"expression-2-curious",c:"#FFE9BE"},
- {t:"Oops! Do goldfish really forget everything?",i:"expression-5-oops",c:"#FCD7D0"}
+ {t:"How is plastic made?",d:"Quailbert answers a question from Liam, age 7.",img:"thumb-plastic",href:"https://www.youtube.com/watch?v=RK1Ps5T8NlA"},
+ {t:"How are scooters made?",d:"Quailbert and Quibbs answer a question from Josh, age 6.",img:"thumb-scooters",href:"https://www.youtube.com/watch?v=vVDYPVAVzvI"},
+ {t:"What is the smallest animal?",d:"Coming soon.",img:"thumb-smallest-animal",href:""}
 ];
 const $=id=>document.getElementById(id);
 let n=0;
 $("dots").innerHTML=facts.map(()=>"<i></i>").join("");
-const show=()=>{const x=facts[n];$("topic").textContent=x.t;$("fact").textContent=x.f;$("quip").textContent=x.q;$("face").src="img/"+x.i+".svg";[...$("dots").children].forEach((d,i)=>d.classList.toggle("on",i===n))};
+const show=()=>{const x=facts[n];$("topic").textContent=x.t;$("fact").textContent=x.f;$("quip").textContent=x.q;$("face").src="img/"+x.i+".webp";[...$("dots").children].forEach((d,i)=>d.classList.toggle("on",i===n))};
 $("next").addEventListener("click",()=>{n=(n+1)%facts.length;show()});
 const start=new Date();n=(start.getFullYear()*372+start.getMonth()*31+start.getDate())%facts.length;show();
-$("qs").innerHTML=qs.map(x=>`<details><summary><b>?</b><span>${x.q}</span></summary><p>${x.a}</p><div class="fu"><img src="img/quibbs-but-why.svg" alt="Quibbs"><p>Quibbs: ${x.fq}</p></div><p><b>Quailbert:</b> ${x.fa}</p></details>`).join("");
-$("vids").innerHTML=vids.map(x=>`<div class="vid"><div class="thumb" style="background:${x.c}"><span>Coming soon</span><img src="img/${x.i}.svg" alt=""></div><h3>${x.t}</h3></div>`).join("");
+$("qs").innerHTML=qs.map(x=>`<details><summary><b>?</b><span>${x.q}</span></summary><p>${x.a}</p><div class="fu"><img src="img/quibbs-but-why.webp" width="240" height="204" alt="Quibbs"><p>Quibbs: ${x.fq}</p></div><p><b>Quailbert:</b> ${x.fa}</p></details>`).join("");
+$("vids").innerHTML=vids.map(x=>x.href?`<a class="vid" href="${x.href}" target="_blank" rel="noopener"><div class="thumb"><img src="img/${x.img}.webp" width="800" height="450" alt="" loading="lazy"><span class="play"></span></div><h3>${x.t}</h3><p>${x.d}</p></a>`:`<div class="vid"><div class="thumb"><img class="soonimg" src="img/${x.img}.webp" width="800" height="450" alt="" loading="lazy"><span>Coming soon</span></div><h3>${x.t}</h3><p>${x.d}</p></div>`).join("");
 }
 </script>
 </body>
